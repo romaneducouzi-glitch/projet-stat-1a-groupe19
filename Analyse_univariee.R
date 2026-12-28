@@ -20,3 +20,22 @@ table(Genre = stu_qqq$ST004D01T, Safety = stu_qqq$ST265Q04JA)
 #  Safety      1      2      3      4
 #  1          88432 139293  25812   7467
 #  2        115605 107516  20453  11566
+
+
+sum(is.na(stu_qqq$ST268Q01JA)) # 102716 de NA
+
+table(Genre = stu_qqq$ST004D01T, Goût_Maths = stu_qqq$ST268Q01JA)
+
+#   Goût Maths   1     2     3     4
+#           1 73239 86400 71510 29765
+#           2 58000 73115 79506 39426
+
+sum(is.na(stu_qqq$ST295Q02JA)) # 51894 de NA
+table(Genre = stu_qqq$ST004D01T, DM = stu_qqq$ST295Q02JA)
+
+# DM     1      2      3      4      5      6
+# 1  15423  20651  31908  44926  43696 128384
+# 2  34064  30318  37659  43544  34013  97195
+
+sum(is.na(stu_qqq$ST295Q05JA)) # 51674 de NA
+table(Genre = stu_qqq$ST004D01T, Sport = stu_qqq$ST295Q05JA)
