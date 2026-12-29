@@ -39,3 +39,18 @@ table(Genre = stu_qqq$ST004D01T, DM = stu_qqq$ST295Q02JA)
 
 sum(is.na(stu_qqq$ST295Q05JA)) # 51674 de NA
 table(Genre = stu_qqq$ST004D01T, Sport = stu_qqq$ST295Q05JA)
+
+# SPORT/GENRE          1      2      3      4      5      6 
+#                1   78411  34394  46783  43347  24053  57866
+#                2  44331  22941  33152  42319  29250 105154
+
+sum(is.na(stu_qqq$ST034Q06TA)) # 139815 de NA
+table(Genre = stu_qqq$ST004D01T, LonelinessAtSchool = stu_qqq$ST034Q06TA)
+
+# LonelinessAtSchool
+#           1      2      3      4
+#     1  14228  30793 114804  79825
+#     2  17110  23515  93357 100241
+
+sum(is.na(stu_qqq$ST265Q01JA)) # 86971 de NA
+table(Genre = stu_qqq$ST265Q01JA, SecuriteTrajetVersEcole = stu_qqq$ST265Q01JA)
