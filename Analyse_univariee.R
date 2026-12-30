@@ -1,12 +1,12 @@
-### Analyse univariée
-# Compter le nombre de filles et de garçons, 1 = fille et 2 = garçons
+
+### Compter le nombre de filles et de garçons, 1 = fille et 2 = garçons
 
 sum(stu_qqq$ST004D01T == 1, na.rm = TRUE) # 305759 filles
 sum(stu_qqq$ST004D01T == 2, na.rm = TRUE) # 307906 garçons
 
 # Proportions de filles et de garçons : 0.4982507 pour les filles soit 49,83 % et 0.5017493 soit 50,17% pour les garçons
 
-#### Variables de vécu ####
+#### Variables de vécu (sur les variables non synthétiques) ####
 
 sum(is.na(stu_qqq$ST345Q09JA)) # 364115 de NA
 
@@ -56,17 +56,16 @@ table(Genre = stu_qqq$ST004D01T, LonelinessAtSchool = stu_qqq$ST034Q06TA)
 sum(is.na(stu_qqq$ST265Q01JA)) # 86971 de NA
 table(Genre = stu_qqq$ST265Q01JA, SecuriteTrajetVersEcole = stu_qqq$ST265Q01JA)
 
-
+#### Analyse univariée ###
 
 install.packages("dplyr")
 library(dplyr)
 
-# à faire pour chaque variable mais flemme, ça prend de la place
 stu_qqq |>
   group_by(ST004D01T) |>
   summarise(
     n = n(),
-    moyenne = mean(SKIPPING, na.rm = TRUE),
+    moyenne = mean(SKIPPING, na.rm = TRUE), # idem pour chaque variable
     ecart_type = sd(SKIPPING, na.rm = TRUE)
   )
 summary(stu_qqq$SKIPPING)
@@ -92,7 +91,7 @@ stu_qqq |>
   group_by(ST004D01T) |>
   summarise(
     n = n(),
-    moyenne = mean(PV10MATH, na.rm = TRUE) # Moyenne en maths de 438 pour les filles et de 444 pour les garçons quelque soit le PV
+    moyenne = mean(PV10MATH, na.rm = TRUE) # Moyenne en maths de 438 pour les filles et de 444 pour les garçons 
   )
 
 # 2) La lecture
@@ -136,5 +135,5 @@ stu_qqq |>
   group_by(ST004D01T) |>
   summarise(
     n = n(),
-    moyenne = mean(PV10SCIE, na.rm = TRUE) # Moyenne en lecture de 452 pour les filles et de 449 pour les garçons
+    moyenne = mean(PV10SCIE, na.rm = TRUE) # Moyenne en science de 452 pour les filles et de 449 pour les garçons
   )
