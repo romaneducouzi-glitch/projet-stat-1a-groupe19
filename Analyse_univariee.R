@@ -54,3 +54,15 @@ table(Genre = stu_qqq$ST004D01T, LonelinessAtSchool = stu_qqq$ST034Q06TA)
 
 sum(is.na(stu_qqq$ST265Q01JA)) # 86971 de NA
 table(Genre = stu_qqq$ST265Q01JA, SecuriteTrajetVersEcole = stu_qqq$ST265Q01JA)
+
+install.packages("dplyr")
+library(dplyr)
+
+# à faire pour chaque variable mais flemme, ça prend de la place
+stu_qqq |>
+  group_by(ST004D01T) |>
+  summarise(
+    moyenne = mean(SKIPPING, na.rm = TRUE),
+    ecart_type = sd(SKIPPING, na.rm = TRUE)
+  )
+summary(stu_qqq$SKIPPING)
